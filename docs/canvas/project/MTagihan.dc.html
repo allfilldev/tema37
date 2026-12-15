@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Tagihan meja</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<header style="padding: 18px 20px 0"><h1 style="margin: 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Tagihan</h1><p style="margin: 4px 0 0; font-size: 15px; color: #3A3746">Meja 12 · 3 ronde dari 2 HP</p></header>
+
+<div style="margin: 16px 20px 0; padding: 18px 20px; border-radius: 24px; background: #8B2FE0; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end">
+<div><span style="display: block; font-size: 14px; font-weight: 600">Sudah dibayar</span><span style="display: block; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Rp202.125</span></div>
+<span style="font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #FFFFFF; color: #6A1DB5">Lunas semua</span>
+</div>
+
+<div style="padding: 8px 20px 0">
+<sc-for list="{{ronde}}" as="r" hint-placeholder-count="3"><div style="padding: 14px 0; border-bottom: 1px solid #EFEEF3; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 800">{{r.t}}</span><span style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5B6A">{{r.items}}</p>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #3A3746">{{r.bayar}}</span><span style="font-weight: 800; font-size: 15px">{{r.p}}</span></div>
+</div></sc-for>
+<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: #5E5B6A">Total sudah termasuk service 5% dan PB1 10%. Teman di meja ini bisa pesan dan bayar dari HP masing-masing, semuanya tercatat di sini.</p>
+</div>
+
+<div style="position: absolute; left: 12px; bottom: 14px; width: 366px; height: 66px"><dc-import name="Dock" active="tagihan" rlabel="Struk ›" rsub="" rhref="MStrukTagihan.dc.html" rtone="light" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = { Diantar: ['#E7F5EC', '#1E7A45'], Dimasak: ['#F3EAFD', '#6A1DB5'], Siap: ['#FFF4D6', '#7A4D00'] };
+const R = [
+['Ronde 1 · HP ini · 19.43', 'Tom Yum, Rice Bowl Cakalang, 2 Es Teh Jeruk', 'QRIS', 'Rp109.725', 'Diantar'],
+['Ronde dari HP lain · 19.58', 'Mie Kuah Bakso Sapi, Es Teh Jeruk', 'Tunai di kasir', 'Rp48.510', 'Siap'],
+['Ronde 2 · HP ini · 20.06', 'Pangsit Goreng, Es Kopi Susu', 'QRIS', 'Rp43.890', 'Dimasak']
+];
+return { ronde: R.map((r) => ({ t: r[0], items: r[1], bayar: 'Lunas · ' + r[2], p: r[3], status: r[4], sbg: st[r[4]][0], sfg: st[r[4]][1] })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · QR kedaluwarsa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #4A4752; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 44px; height: 5px; border-radius: 99px; background: #D5D3DD; margin: 0 auto"></div>
+<div style="width: 56px; height: 56px; border-radius: 18px; background: #F2F2F6; display: flex; align-items: center; justify-content: center; margin-top: 6px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14121C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg></div>
+<div><h1 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">QR sudah kedaluwarsa</h1><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #3A3746">Ronde 1 belum dibayar, jadi belum masuk dapur. Isi pesananmu masih tersimpan.</p></div>
+<a href="MQris.dc.html" style="height: 56px; border-radius: 16px; background: #8B2FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; text-decoration: none">Buat QR baru</a>
+<a href="MPesanan.dc.html" style="height: 52px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #14121C; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; text-decoration: none">Ubah pesanan dulu</a>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5B6A; text-align: center">Saldo terpotong tapi halaman ini muncul? Tunjukkan bukti bayar ke kasir.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

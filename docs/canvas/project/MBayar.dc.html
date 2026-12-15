@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Bayar ronde</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #4A4752; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<a href="MPesanan.dc.html" aria-label="Tutup" style="position: absolute; inset: 0 0 auto 0; height: 120px"></a>
+<div style="position: absolute; left: 0; right: 0; top: 120px; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 44px; height: 5px; border-radius: 99px; background: #D5D3DD; margin: 0 auto"></div>
+<div><h1 style="margin: 0; font-size: 24px; font-weight: 800">Bayar ronde 1</h1><p style="margin: 4px 0 0; font-size: 14px; color: #3A3746">Meja 12 · 4 item · pesanan masuk dapur setelah dibayar</p></div>
+
+<div style="background: #F2F2F6; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>Rp95.000</span></div>
+<div style="display: flex; justify-content: space-between"><span>Service 5%</span><span>Rp4.750</span></div>
+<div style="display: flex; justify-content: space-between"><span>PB1 10%</span><span>Rp9.975</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; margin-top: 2px; border-top: 1.5px solid #14121C"><span style="font-weight: 800">Total ronde 1</span><span style="font-size: 22px; font-weight: 800">Rp109.725</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px" role="radiogroup" aria-label="Cara bayar">
+<sc-for list="{{metode}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" role="radio" aria-checked="{{m.pr}}" style="display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 18px; border: {{m.border}}; background: {{m.bg}}"><span style="width: 22px; height: 22px; box-sizing: border-box; flex-shrink: 0; border-radius: 99px; border: {{m.ring}}"></span><span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 800">{{m.t}}</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #3A3746">{{m.d}}</span></span></button></sc-for>
+</div>
+
+<a href="{{href}}" style="height: 56px; border-radius: 16px; background: #8B2FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; text-decoration: none">{{cta}}</a>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5B6A; text-align: center">Tanpa biaya tambahan untuk pembayaran QRIS.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { m: 0 }; }
+renderVals() {
+const s = this.state;
+const M = [['QRIS', 'Bayar pakai aplikasi bank atau e-wallet. Pesanan langsung masuk dapur.'], ['Tunai di kasir', 'Tunjukkan kode pesanan ke kasir. Masuk dapur setelah kasir konfirmasi.']];
+return {
+metode: M.map((m, i) => ({ t: m[0], d: m[1], pr: s.m === i ? 'true' : 'false', border: s.m === i ? '2px solid #8B2FE0' : '1.5px solid #E3E2EA', bg: s.m === i ? '#F3EAFD' : '#FFFFFF', ring: s.m === i ? '7px solid #8B2FE0' : '2px solid #C9C7D2', pick: () => this.setState({ m: i }) })),
+href: s.m === 0 ? 'MQris.dc.html' : 'MTunai.dc.html',
+cta: s.m === 0 ? 'Bayar Rp109.725 pakai QRIS' : 'Bayar Rp109.725 di kasir'
+};
+}
+}
+</script>
+</body>
+</html>

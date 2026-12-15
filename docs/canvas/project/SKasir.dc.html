@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Layar kasir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #F2F2F6; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<dc-import name="StafBar" active="kasir" hint-size="1280px,64px"></dc-import>
+<div style="padding: 16px 24px 0; display: flex; gap: 16px">
+
+<section style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 36px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Meja <span style="font-weight: 600; color: #5E5B6A">· 11 aktif dari 20</span></h2>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #3A3746"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFFFFF; border: 1.5px solid #14121C"></span>Aktif</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFF4D6; border: 1.5px solid #B7791F"></span>Tunggu tunai</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #8B2FE0"></span>Panggil</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{meja}}" as="m" hint-placeholder-count="20"><div style="height: 118px; box-sizing: border-box; border-radius: 16px; padding: 12px; background: {{m.bg}}; border: {{m.bd}}; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="font-size: 22px; font-weight: 800; color: {{m.c}}">{{m.n}}</span><sc-if value="{{m.call}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #8B2FE0; color: #FFFFFF">Panggil</span></sc-if></div>
+<div><p style="margin: 0; font-size: 12px; color: {{m.c2}}">{{m.s1}}</p><p style="margin: 0; font-size: 14px; font-weight: 800; color: {{m.c}}">{{m.s2}}</p></div>
+</div></sc-for>
+</div>
+</section>
+
+<aside style="width: 400px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Menunggu bayar tunai</h2>
+<div style="border: 1.5px solid #E3E2EA; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 22px; font-weight: 800; letter-spacing: .02em">R18-1</span><span style="font-size: 18px; font-weight: 800">Rp97.020</span></div>
+<p style="margin: 0; font-size: 13px; color: #3A3746">Meja 18 · 2× Mie Kuah Pangsit, 2× Es Teh Jeruk · 2 mnt</p>
+<div style="display: flex; gap: 8px"><button style="flex: 1; height: 42px; border-radius: 12px; border: 0; background: #8B2FE0; color: #FFFFFF; font-size: 14px; font-weight: 800">Terima, kirim ke dapur</button><button style="height: 42px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E2EA; background: #FFFFFF; font-size: 14px; font-weight: 700">Batal</button></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 800">Panggilan pelayan</h2>
+<sc-for list="{{panggil}}" as="p" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EFEEF3"><span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #F3EAFD; color: #6A1DB5; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{p.m}}</span><span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 700">{{p.t}}</span><span style="display: block; font-size: 12px; color: #5E5B6A">{{p.w}}</span></span><button style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #14121C; background: #FFFFFF; font-size: 13px; font-weight: 800">Selesai</button></div></sc-for>
+</div>
+<div style="background: #14121C; color: #FFFFFF; border-radius: 18px; padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div><p style="margin: 0; font-size: 12px; color: #B8B5C4">Masuk hari ini</p><p style="margin: 0; font-size: 22px; font-weight: 800">Rp3.482.600</p></div>
+<div><p style="margin: 0; font-size: 12px; color: #B8B5C4">Pesanan</p><p style="margin: 0; font-size: 22px; font-weight: 800">48 ronde</p></div>
+<div><p style="margin: 0; font-size: 12px; color: #B8B5C4">QRIS</p><p style="margin: 0; font-size: 16px; font-weight: 800">Rp2.917.400</p></div>
+<div><p style="margin: 0; font-size: 12px; color: #B8B5C4">Tunai</p><p style="margin: 0; font-size: 16px; font-weight: 800">Rp565.200</p></div>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = { 3: ['1 ronde', 'Rp62.370'], 5: ['2 ronde', 'Rp131.890'], 7: ['1 ronde', 'Rp82.110'], 9: ['1 ronde', 'Rp91.080'], 11: ['3 ronde', 'Rp246.290'], 12: ['3 ronde', 'Rp202.125'], 14: ['1 ronde', 'Rp45.430'], 15: ['2 ronde', 'Rp104.500'], 17: ['1 ronde', 'Rp57.750'], 18: ['Tunggu tunai', 'Rp97.020'], 20: ['1 ronde', 'Rp38.110'] };
+const call = { 12: 1, 5: 1 };
+const meja = [];
+for (let n = 1; n <= 20; n++) {
+const a = A[n]; const wait = n === 18;
+meja.push({ n: n, call: !!call[n], s1: a ? a[0] : 'Kosong', s2: a ? a[1] : '', bg: wait ? '#FFF4D6' : a ? '#FFFFFF' : 'transparent', bd: wait ? '1.5px solid #B7791F' : a ? '1.5px solid #14121C' : '1.5px dashed #C9C7D2', c: a ? '#14121C' : '#5E5B6A', c2: wait ? '#7A4D00' : a ? '#3A3746' : '#5E5B6A' });
+}
+return { meja: meja, panggil: [{ m: '12', t: 'Minta air putih', w: '20.14 · baru saja' }, { m: '5', t: 'Alat makan', w: '20.07 · 1 mnt lalu' }] };
+}
+}
+</script>
+</body>
+</html>

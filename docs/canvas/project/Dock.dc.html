@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dock navigasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Navigasi" style="width: 366px; height: 66px; box-sizing: border-box; border-radius: 22px; background: #14121C; display: flex; align-items: center; padding: 0 8px; gap: 2px; font-family: 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="3"><a href="{{n.href}}" style="width: 58px; height: 50px; border-radius: 16px; background: {{n.bg}}; color: {{n.c}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 11px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>{{n.t}}</a></sc-for>
+<sc-if value="{{hasRight}}" hint-placeholder-val="{{true}}"><a href="{{rhref}}" style="margin-left: auto; height: 50px; border-radius: 16px; background: {{rbg}}; color: {{rfg}}; display: flex; flex-direction: column; justify-content: center; padding: 0 16px; text-decoration: none"><sc-if value="{{rsub}}" hint-placeholder-val="{{true}}"><span style="font-size: 11px; font-weight: 600">{{rsub}}</span></sc-if><span style="font-size: 15px; font-weight: 800; white-space: nowrap">{{rlabel}}</span></a></sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["menu","tagihan","panggil","none"],"default":"menu"},"rlabel":{"editor":null},"rsub":{"editor":null},"rhref":{"editor":null},"rtone":{"editor":"enum","options":["accent","light","none"],"default":"accent"},"$preview":{"width":366,"height":66}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'menu';
+const tone = this.props.rtone ?? 'accent';
+const N = [['menu', 'Menu', 'MMenu.dc.html', 'M4 6h16M4 12h16M4 18h10'], ['tagihan', 'Tagihan', 'MTagihan.dc.html', 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6'], ['panggil', 'Panggil', 'MPanggil.dc.html', 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4']];
+return {
+nav: N.map((n) => ({ t: n[1], href: n[2], d: n[3], bg: n[0] === a ? '#2E2A3A' : 'transparent', c: n[0] === a ? '#C4A1F2' : '#B8B5C4' })),
+hasRight: tone !== 'none',
+rlabel: this.props.rlabel ?? 'Rp95.000 ›',
+rsub: this.props.rsub ?? 'Pesanan · 4 item',
+rhref: this.props.rhref ?? 'MPesanan.dc.html',
+rbg: tone === 'light' ? '#FFFFFF' : '#8B2FE0',
+rfg: tone === 'light' ? '#14121C' : '#FFFFFF'
+};
+}
+}
+</script>
+</body>
+</html>

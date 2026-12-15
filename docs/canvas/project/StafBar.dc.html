@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bar atas staf</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}.afd{-webkit-mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat;mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat}</style>
+</helmet>
+<header style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 24px; background: #14121C; color: #FFFFFF; display: flex; align-items: center; gap: 28px; font-family: 'Be Vietnam Pro', sans-serif">
+<div style="display: flex; align-items: center; gap: 10px"><span class="afd" style="display: block; width: 28px; height: 20px; background-color: #C4A1F2"></span><span style="font-size: 17px; font-weight: 800">Kuah</span><span style="font-size: 13px; color: #B8B5C4">Staf</span></div>
+<nav aria-label="Area staf" style="display: flex; gap: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><a href="{{t.href}}" style="height: 40px; padding: 0 16px; border-radius: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700; background: {{t.bg}}; color: {{t.c}}">{{t.t}}<sc-if value="{{t.badge}}" hint-placeholder-val="{{false}}"><span style="min-width: 20px; height: 20px; border-radius: 99px; background: #8B2FE0; color: #FFFFFF; font-size: 11px; line-height: 20px; text-align: center">{{t.badge}}</span></sc-if></a></sc-for>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 13px; color: #B8B5C4"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #7CD9A2"></span>Buka · dapur s.d. 21.30</span><span style="color: #FFFFFF; font-weight: 700">20.08</span><span>Rina · {{peran}}</span></div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dapur","kasir","admin"],"default":"dapur"},"$preview":{"width":1280,"height":64}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'dapur';
+const T = [['dapur', 'Dapur', 'SDapur.dc.html', '3'], ['kasir', 'Kasir', 'SKasir.dc.html', '3'], ['admin', 'Admin', 'SAdmin.dc.html', '']];
+return {
+tabs: T.map((t) => ({ t: t[1], href: t[2], badge: t[3], bg: t[0] === a ? '#2E2A3A' : 'transparent', c: t[0] === a ? '#C4A1F2' : '#E6E4EE' })),
+peran: a === 'admin' ? 'Pemilik' : a === 'kasir' ? 'Kasir' : 'Dapur'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Arah desain</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#8B2FE0}a:hover{color:#6A1DB5}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6878;margin:0}
+.h2{font-size:28px;font-weight:800;margin:0;color:#14121C}
+.card{background:#F4F4F7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.t{font-size:15px;line-height:1.5;color:#3A3746;margin:0}
+.sw{width:100%;height:56px;border-radius:12px}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 72px; display: flex; flex-direction: column; gap: 56px; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
+<p class="lbl">Kuah · Storyboard · Arah desain</p>
+<h1 style="margin: 0; font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.02em">Duduk, pindai, pesan.</h1>
+<p class="t" style="font-size: 18px">Tema dine-in khusus HP untuk kedai mie, rice bowl, dan minuman. Pengunjung scan QR di meja dan langsung masuk ke menu meja itu. Tanpa landing page, tanpa antar, tanpa ambil.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end">
+<span style="background: #14121C; color: #FFFFFF; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600">Toko Online · All Fill Dev</span>
+<span style="background: #F4F4F7; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600">1 outlet · 20 meja · HP saja</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2">Pola dari referensi</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<div class="card"><p class="lbl">ESB Order</p><p class="t"><b>Ambil:</b> urutan scan, pilih, bayar tanpa unduh aplikasi atau akun. QR statis per meja.</p><p class="t"><b>Tinggalkan:</b> rekomendasi AI, bayar di web, loyalty. Butuh backend.</p></div>
+<div class="card"><p class="lbl">Moka</p><p class="t"><b>Ambil:</b> penjelasan fitur yang ringkas: label kecil, judul, satu kalimat.</p><p class="t"><b>Tinggalkan:</b> istilah Inggris seperti "Contactless Order". Pakai bahasa meja: pesan, ronde, tagihan.</p></div>
+<div class="card"><p class="lbl">Bakmi GM</p><p class="t"><b>Ambil:</b> Rekomendasi di atas kategori, label Favorit dan Baru, satu penawaran unggulan.</p><p class="t"><b>Tinggalkan:</b> daftar menu tanpa harga dan tanpa foto per item.</p></div>
+<div class="card"><p class="lbl">Qasir</p><p class="t"><b>Ambil:</b> kalimat pendek, santai, menenangkan. "Nggak perlu ribet" untuk kedai dan warung.</p><p class="t"><b>Tinggalkan:</b> humor yang berlebihan dan cerita panjang.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2">Prinsip</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="card"><p class="lbl">01 · Langsung ke menu</p><p class="t">QR membuka menu meja itu, bukan beranda. Penjelasan cara pakai muncul sekali dan bisa ditutup.</p></div>
+<div class="card"><p class="lbl">02 · Zona jempol</p><p class="t">Aksi utama di sepertiga bawah: nav bawah, bar ronde, tombol tambah. Target sentuh minimal 48 px.</p></div>
+<div class="card"><p class="lbl">03 · Kontras untuk ruangan redup</p><p class="t">Target teks utama 7:1, teks kecil tidak di bawah 4,5:1. Tidak ada abu muda di atas putih.</p></div>
+<div class="card"><p class="lbl">04 · Satu layar, satu tugas</p><p class="t">Detail item di bottom sheet. Struk tanpa nav, huruf besar, nomor meja paling menonjol.</p></div>
+<div class="card"><p class="lbl">05 · Angka selalu jelas</p><p class="t">Harga ikut berubah saat kustomisasi. Angka rata lebar supaya kolom harga tidak goyang.</p></div>
+<div class="card"><p class="lbl">06 · Jujur soal batas</p><p class="t">Tagihan perkiraan, disimpan di HP ini. Tidak ada status dapur, antrean, atau bayar di web.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2">Palet kandidat</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="background: #FFFFFF; border: 1.5px solid #E4E4EA">
+<p class="lbl">A · Lembayung (terang)</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="sw" style="background: #FFFFFF; border: 1px solid #E4E4EA"></div><div class="sw" style="background: #F2F2F6"></div><div class="sw" style="background: #14121C"></div><div class="sw" style="background: #8B2FE0"></div></div>
+<p style="margin: 0; font-size: 12px; color: #6B6878">#FFFFFF · #F2F2F6 · #14121C · #8B2FE0</p>
+<div style="display: flex; justify-content: space-between; align-items: center; background: #F2F2F6; border-radius: 14px; padding: 12px 14px"><span style="font-weight: 700">Mie Kuah Tom Yum</span><span style="background: #8B2FE0; color: #FFFFFF; padding: 8px 14px; border-radius: 10px; font-weight: 700">Tambah · Rp40.000</span></div>
+<p class="t">Jalur warna yang belum dipakai tema mana pun. Nafsu makan datang dari foto, ungu hanya untuk aksi.</p>
+</div>
+<div class="card" style="background: #121214">
+<p class="lbl" style="color: #B4B2BE">B · Lembayung malam (gelap)</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="sw" style="background: #121214; border: 1px solid #34343B"></div><div class="sw" style="background: #1E1E23"></div><div class="sw" style="background: #F4F4F6"></div><div class="sw" style="background: #A99BFF"></div></div>
+<p style="margin: 0; font-size: 12px; color: #B4B2BE">#121214 · #1E1E23 · #F4F4F6 · #A99BFF</p>
+<div style="display: flex; justify-content: space-between; align-items: center; background: #1E1E23; border-radius: 14px; padding: 12px 14px"><span style="font-weight: 700; color: #F4F4F6">Mie Kuah Tom Yum</span><span style="background: #A99BFF; color: #121214; padding: 8px 14px; border-radius: 10px; font-weight: 700">Tambah · Rp40.000</span></div>
+<p class="t" style="color: #D6D4DE">Layar tidak menyilaukan di ruangan redup, foto makanan lebih menyala. Bisa jadi mode kedua yang ikut setelan HP.</p>
+</div>
+<div class="card" style="background: #FFFFFF; border: 1.5px solid #E4E4EA">
+<p class="lbl">C · Sambal (terang)</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="sw" style="background: #FFFFFF; border: 1px solid #E4E4EA"></div><div class="sw" style="background: #F3F1F0"></div><div class="sw" style="background: #18120F"></div><div class="sw" style="background: #C9341F"></div></div>
+<p style="margin: 0; font-size: 12px; color: #6B6878">#FFFFFF · #F3F1F0 · #18120F · #C9341F</p>
+<div style="display: flex; justify-content: space-between; align-items: center; background: #F3F1F0; border-radius: 14px; padding: 12px 14px"><span style="font-weight: 700">Mie Kuah Tom Yum</span><span style="background: #C9341F; color: #FFFFFF; padding: 8px 14px; border-radius: 10px; font-weight: 700">Tambah · Rp40.000</span></div>
+<p class="t">Paling terasa makanan, tapi dekat merah FoodKing dan jingga Singgah. Hanya pembanding.</p>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2">Font kandidat</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="font-family: 'Be Vietnam Pro', sans-serif"><p class="lbl">1 · Be Vietnam Pro</p><p style="margin: 0; font-size: 44px; font-weight: 800; line-height: 1">Meja 12</p><p style="margin: 0; font-size: 18px; font-weight: 600">Mie Kuah Ayam Jamur</p><p style="margin: 0; font-size: 16px">Rp28.000 · Rp154.770 · 0123456789</p><p class="t">Padat dan tegas di ukuran kecil, banyak ketebalan.</p></div>
+<div class="card" style="font-family: 'Lexend', sans-serif"><p class="lbl" style="font-family: 'Be Vietnam Pro', sans-serif">2 · Lexend</p><p style="margin: 0; font-size: 44px; font-weight: 700; line-height: 1">Meja 12</p><p style="margin: 0; font-size: 18px; font-weight: 600">Mie Kuah Ayam Jamur</p><p style="margin: 0; font-size: 16px">Rp28.000 · Rp154.770 · 0123456789</p><p class="t" style="font-family: 'Be Vietnam Pro', sans-serif">Dirancang untuk keterbacaan. Lebar, jadi makan tempat di layar 360 px.</p></div>
+<div class="card" style="font-family: 'Hanken Grotesk', sans-serif"><p class="lbl" style="font-family: 'Be Vietnam Pro', sans-serif">3 · Hanken Grotesk</p><p style="margin: 0; font-size: 44px; font-weight: 700; line-height: 1">Meja 12</p><p style="margin: 0; font-size: 18px; font-weight: 600">Mie Kuah Ayam Jamur</p><p style="margin: 0; font-size: 16px">Rp28.000 · Rp154.770 · 0123456789</p><p class="t" style="font-family: 'Be Vietnam Pro', sans-serif">Netral dan ramping, muat banyak teks per baris.</p></div>
+</div>
+<p class="t" style="font-size: 13px; color: #6B6878">Angka rata lebar (tabular) dicek di tiap font saat mockup sebelum dipilih.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="gap: 12px">
+<p class="lbl">Nada copy</p>
+<p class="t">"Kamu di Meja 12. Pesan dari sini, bayar di kasir."</p>
+<p class="t">"Ronde 1 masuk tagihan. Lapar lagi? Tambah kapan saja."</p>
+<p class="t">"Lagi habis hari ini. Coba yang lain dulu, ya."</p>
+<p class="t">"Dapur sudah tutup. Minuman masih bisa."</p>
+<p class="t">"Kartu QR-nya nggak kebaca. Minta yang baru ke kasir, ya."</p>
+<p class="t">"Ini perkiraan. Tagihan resmi dari kasir."</p>
+</div>
+<div class="card" style="gap: 12px">
+<p class="lbl">Batas yang ditulis terang</p>
+<p class="t">Tidak ada status "sedang dimasak", "siap", atau nomor antrean.</p>
+<p class="t">Tidak ada pembayaran di web. Bayar di kasir: tunai, QRIS, kartu.</p>
+<p class="t">Ronde dan tagihan tersimpan di HP ini saja. HP teman di meja yang sama tidak otomatis tergabung.</p>
+<p class="t">Ronde tercatat setelah pengunjung konfirmasi sudah mengirim. Web tidak bisa mengecek WhatsApp.</p>
+</div>
+<div class="card" style="gap: 12px; background: #14121C">
+<p class="lbl" style="color: #B4B2BE">Beda dari Teduh</p>
+<p class="t" style="color: #F4F4F6">Teduh: kafe dengan beranda, menu, lalu pesan dari meja, ambil, atau antar. Zaitun dan pistachio, Rethink Sans.</p>
+<p class="t" style="color: #F4F4F6">Kuah: tidak ada beranda. QR adalah pintu masuk, menu adalah layar utama. Pesan per ronde, tagihan berjalan, patungan, panggil pelayan. Terasa seperti aplikasi.</p>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2160}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

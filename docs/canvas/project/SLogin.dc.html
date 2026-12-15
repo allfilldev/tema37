@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Masuk staf</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer}.afd{-webkit-mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat;mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #14121C; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; display: flex; align-items: center; justify-content: center">
+<div style="width: 400px; background: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="afd" style="display: block; width: 30px; height: 21px; background-color: #8B2FE0"></span><span style="font-size: 18px; font-weight: 800">Kuah · Staf</span></div>
+<div><h1 style="margin: 0; font-size: 26px; font-weight: 800">Masuk</h1><p style="margin: 4px 0 0; font-size: 14px; color: #3A3746">Pilih nama, lalu ketik PIN 6 angka.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="height: 40px; padding: 0 14px; border-radius: 99px; background: #8B2FE0; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center">Rina · Kasir</span><span style="height: 40px; padding: 0 14px; border-radius: 99px; background: #F2F2F6; font-size: 14px; font-weight: 700; display: flex; align-items: center">Dimas · Dapur</span><span style="height: 40px; padding: 0 14px; border-radius: 99px; background: #F2F2F6; font-size: 14px; font-weight: 700; display: flex; align-items: center">Pemilik</span></div>
+<div style="display: flex; gap: 8px; justify-content: center"><span style="width: 14px; height: 14px; border-radius: 99px; background: #14121C"></span><span style="width: 14px; height: 14px; border-radius: 99px; background: #14121C"></span><span style="width: 14px; height: 14px; border-radius: 99px; background: #14121C"></span><span style="width: 14px; height: 14px; border-radius: 99px; border: 2px solid #C9C7D2; box-sizing: border-box"></span><span style="width: 14px; height: 14px; border-radius: 99px; border: 2px solid #C9C7D2; box-sizing: border-box"></span><span style="width: 14px; height: 14px; border-radius: 99px; border: 2px solid #C9C7D2; box-sizing: border-box"></span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button style="height: 52px; border-radius: 14px; border: 0; background: {{k.bg}}; font-size: 20px; font-weight: 700">{{k.t}}</button></sc-for>
+</div>
+<a href="SKasir.dc.html" style="height: 52px; border-radius: 14px; background: #8B2FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; text-decoration: none">Masuk (demo)</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return { keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Hapus'].map((t) => ({ t: t, bg: t ? '#F2F2F6' : 'transparent' })) };
+}
+}
+</script>
+</body>
+</html>

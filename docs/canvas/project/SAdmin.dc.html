@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Admin menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #F2F2F6; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<dc-import name="StafBar" active="admin" hint-size="1280px,64px"></dc-import>
+<div style="display: flex; gap: 16px; padding: 16px 24px 0">
+<nav aria-label="Pengaturan" style="width: 220px; flex-shrink: 0; background: #FFFFFF; border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 2px; align-self: flex-start">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="7"><a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: {{n.w}}; background: {{n.bg}}; color: {{n.c}}">{{n.t}}</a></sc-for>
+</nav>
+<section style="flex: 1; min-width: 0; background: #FFFFFF; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><h1 style="margin: 0; font-size: 22px; font-weight: 800">Menu</h1><p style="margin: 2px 0 0; font-size: 13px; color: #5E5B6A">21 menu · perubahan langsung tampil di HP pengunjung</p></div>
+<div style="display: flex; gap: 8px"><label style="display: flex; align-items: center; height: 42px; padding: 0 12px; border-radius: 12px; background: #F2F2F6; width: 220px"><input placeholder="Cari menu" aria-label="Cari menu" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; width: 100%"></label><button style="height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: #8B2FE0; color: #FFFFFF; font-size: 14px; font-weight: 800">+ Tambah menu</button></div></div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 110px 120px; gap: 0 12px; align-items: center; font-size: 12px; font-weight: 700; color: #5E5B6A; padding: 0 0 6px; border-bottom: 1px solid #E3E2EA"><span></span><span>Nama</span><span>Kategori</span><span>Harga</span><span>Label</span><span>Tersedia</span><span>Setelah dapur tutup</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><div style="display: grid; grid-template-columns: 52px minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 110px 120px; gap: 0 12px; align-items: center; height: 50px; border-bottom: 1px solid #EFEEF3; font-size: 14px">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #F2F2F6; display: flex; align-items: center; justify-content: center"><img src="{{r.img}}" alt="" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover"></span>
+<span style="font-weight: 700">{{r.n}}</span><span style="color: #3A3746">{{r.k}}</span><span>{{r.p}}</span><span style="color: #3A3746">{{r.tag}}</span>
+<span style="width: 44px; height: 26px; border-radius: 99px; background: {{r.track}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 20px; height: 20px; border-radius: 99px; background: #FFFFFF"></span></span>
+<span style="font-size: 13px; color: #3A3746">{{r.dapur}}</span>
+</div></sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const B = '/_blob/';
+const R = [
+['Mie Kuah Ayam Jamur', 'Mie', 'Rp28.000', 'Favorit', 'e40593c477c4077014122c6fbbbe72ee', 1, 'Tidak'],
+['Mie Kuah Tom Yum', 'Mie', 'Rp30.000', 'Pedas, Baru', 'b15957d62f5dbfdd3474d790fb647aed', 1, 'Tidak'],
+['Mie Kuah Bakso Sapi', 'Mie', 'Rp30.000', '', '1b7299655a78e332c6665c9fc8c69b57', 1, 'Tidak'],
+['Mie Goreng Udang', 'Mie', 'Rp32.000', '', '239fcfee9b842bc761692eccb64d9e15', 0, 'Tidak'],
+['Rice Bowl Cakalang', 'Rice bowl', 'Rp32.000', 'Pedas', '525066584e300966cc6dc75d09bc9c92', 1, 'Tidak'],
+['Rice Bowl Tahu Lada', 'Rice bowl', 'Rp26.000', 'Vegetarian', 'e3c875874f059fc9ca83dad1c7e9f7b0', 1, 'Tidak'],
+['Pangsit Goreng', 'Camilan', 'Rp18.000', 'Favorit', 'bc300c1646a1f31ae450e84d35d8563b', 1, 'Tidak'],
+['Es Teh Jeruk', 'Minuman', 'Rp12.000', '', '570c152d86e1161c9461aa77a71d9d6a', 1, 'Ya'],
+['Es Kopi Susu', 'Minuman', 'Rp20.000', 'Baru', 'e13ff03b5eda5926efbf3ea5778de172', 1, 'Ya'],
+['Puding Gula Aren', 'Dessert', 'Rp15.000', 'Baru', '9eb239c86efab1b5591fad8c6a63acd2', 1, 'Ya']
+];
+const N = ['Menu', 'Kategori dan opsi', 'Meja dan kartu QR', 'Jam buka', 'Pajak dan service', 'Pembayaran', 'Staf', 'Laporan'];
+return {
+rows: R.map((r) => ({ n: r[0], k: r[1], p: r[2], tag: r[3] || '·', img: B + r[4], track: r[5] ? '#8B2FE0' : '#C9C7D2', knob: r[5] ? '21px' : '3px', dapur: r[6] })),
+nav: N.map((t, i) => ({ t: t, w: i === 0 ? '800' : '600', bg: i === 0 ? '#F3EAFD' : 'transparent', c: i === 0 ? '#6A1DB5' : '#14121C' }))
+};
+}
+}
+</script>
+</body>
+</html>

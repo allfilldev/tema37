@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Tampilan desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}.afd{-webkit-mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat;mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat}</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #F2F2F6; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C">
+<div style="position: absolute; left: 100px; top: 200px; width: 340px; display: flex; flex-direction: column; gap: 14px">
+<img src="/_blob/2879b147d5da312e532b4008c778de71" alt="Dua teman makan mie di Kuah" style="width: 340px; height: 192px; border-radius: 20px; box-sizing: border-box; display: block; object-fit: cover">
+<div style="display: flex; align-items: center; gap: 8px"><span class="afd" style="display: block; width: 32px; height: 23px; background-color: #8B2FE0"></span><span style="font-size: 20px; font-weight: 800">Kuah</span></div>
+<p style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800">Buka di HP untuk pengalaman terbaik.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3746">Web ini dibuat untuk dipakai di meja: pindai QR di meja kamu, lalu pesan dari HP.</p>
+</div>
+<div style="position: absolute; left: 505px; top: 0; width: 430px; height: 900px; overflow: hidden; background: #FFFFFF; border-left: 1px solid #E3E2EA; border-right: 1px solid #E3E2EA">
+<div style="padding-left: 20px"><dc-import name="MMenu" hint-size="390px,3330px"></dc-import></div>
+<div style="position: absolute; left: 32px; bottom: 14px; width: 366px; height: 66px"><dc-import name="Dock" active="menu" hint-size="366px,66px"></dc-import></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

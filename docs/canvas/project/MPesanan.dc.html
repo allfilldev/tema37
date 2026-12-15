@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Pesanan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit}
+a{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<header style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 4px">
+<a href="MMenu.dc.html" style="font-size: 14px; font-weight: 700; color: #6A1DB5; text-decoration: none">‹ Menu</a>
+<h1 style="margin: 6px 0 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Ronde 1</h1>
+<p style="margin: 0; font-size: 15px; color: #3A3746">Belum ke dapur. Masih bisa ditambah atau diubah.</p>
+</header>
+
+<div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; padding: 12px; background: #F7F7FA; border-radius: 20px">
+<div style="width: 76px; height: 76px; flex-shrink: 0; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="{{r.img}}" alt="" style="width: 76px; height: 76px; border-radius: 16px; object-fit: cover"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<p style="margin: 0; font-size: 15px; font-weight: 700">{{r.n}}</p>
+<p style="margin: 0; font-size: 12.5px; line-height: 1.4; color: #5E5B6A">{{r.c}}</p>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px"><span style="font-size: 15px; font-weight: 800">{{r.p}}</span>
+<div style="display: flex; align-items: center; background: #FFFFFF; border-radius: 99px; height: 36px"><button aria-label="Kurangi" style="width: 36px; height: 36px; border: 0; background: none; font-size: 18px">−</button><span style="width: 18px; text-align: center; font-weight: 800">{{r.q}}</span><button aria-label="Tambah" style="width: 36px; height: 36px; border: 0; background: none; font-size: 18px">+</button></div></div>
+</div>
+</div>
+</sc-for>
+<a href="MMenu.dc.html" style="height: 48px; border-radius: 16px; border: 1.5px dashed #C9C7D2; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #6A1DB5; text-decoration: none">+ Tambah menu lain</a>
+</div>
+
+<div style="padding: 16px 20px 0; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 700">Subtotal ronde 1</span><span style="font-size: 22px; font-weight: 800">Rp95.000</span></div>
+<p style="margin: 4px 20px 0; font-size: 13px; color: #5E5B6A">Service dan PB1 ditambahkan saat bayar.</p>
+
+<div style="position: absolute; left: 12px; bottom: 14px; width: 366px; height: 66px"><dc-import name="Dock" active="none" rlabel="Bayar ronde 1 ›" rsub="Rp95.000 + pajak" rhref="MBayar.dc.html" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const B = '/_blob/';
+const rows = [
+{ n: 'Mie Kuah Tom Yum', p: 'Rp39.000', c: 'Pedas 2 · Jumbo · Telur · tanpa daun bawang', q: 1, img: B + 'b15957d62f5dbfdd3474d790fb647aed' },
+{ n: 'Rice Bowl Cakalang', p: 'Rp32.000', c: 'Pedas 1 · Biasa', q: 1, img: B + '525066584e300966cc6dc75d09bc9c92' },
+{ n: 'Es Teh Jeruk', p: 'Rp24.000', c: 'Es normal · Manis normal', q: 2, img: B + '570c152d86e1161c9461aa77a71d9d6a' }
+];
+return { rows: rows };
+}
+}
+</script>
+</body>
+</html>

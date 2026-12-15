@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Cetak kartu meja</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}.afd{-webkit-mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat;mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat}button{font:inherit}</style>
+</helmet>
+<div style="width: 794px; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; background: #E9E8EE">
+<div style="height: 72px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; background: #14121C; color: #FFFFFF">
+<div><p style="margin: 0; font-size: 15px; font-weight: 800">Cetak kartu meja</p><p style="margin: 0; font-size: 12px; color: #B8B5C4">20 meja dari file konten · lembar 1 dari 4 · tidak tampil saat dicetak</p></div>
+<button style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #8B2FE0; color: #FFFFFF; font-size: 14px; font-weight: 800">Cetak (A4)</button>
+</div>
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px; background: #FFFFFF; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{kartu}}" as="k" hint-placeholder-count="6"><div style="border: 1.5px dashed #C9C7D2; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px; align-self: flex-start"><span class="afd" style="display: block; width: 24px; height: 17px; background-color: #8B2FE0"></span><span style="font-size: 15px; font-weight: 800">Kuah</span></div>
+<p style="margin: 0; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.02em">Meja {{k.n}}</p>
+<img src="{{k.qr}}" alt="Kode QR Meja {{k.n}}" style="width: 150px; height: 150px; margin-top: 4px">
+<p style="margin: 0; font-size: 13px; font-weight: 700">Duduk, pindai, pesan.</p>
+<p style="margin: 0; font-size: 11px; color: #5E5B6A">Arahkan kamera HP ke kode ini. Bayar di kasir.</p>
+</div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1195}}'>
+class Component extends DCLogic {
+renderVals() {
+const q = ['81be467edad062128a3262fa180eaecd', 'a832a3b41c446bebedd64929185d8cee', 'ef15115b815c98b28676968e8bd8164f', '03472e0e4273f6a0233e44bb3b6ccac4', '4247ca6228b310e90ec707c040021754', '36a98e37580ff7290fcb7f97146e6bb4'];
+return { kartu: q.map((id, i) => ({ n: i + 1, qr: '/_blob/' + id })) };
+}
+}
+</script>
+</body>
+</html>

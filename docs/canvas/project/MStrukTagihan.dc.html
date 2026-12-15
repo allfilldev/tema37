@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Struk pembayaran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<div style="padding: 20px 22px 0; display: flex; justify-content: space-between; align-items: center"><a href="MTagihan.dc.html" style="font-size: 15px; font-weight: 700; color: #6A1DB5; text-decoration: none">‹ Tagihan</a><span style="font-size: 13px; color: #5E5B6A">Struk HP ini</span></div>
+<div style="margin: 14px 22px 0; padding: 14px 0; border-top: 3px solid #14121C; border-bottom: 3px solid #14121C; text-align: center"><p style="margin: 0; font-size: 22px; font-weight: 800">Kuah</p><p style="margin: 4px 0 0; font-size: 14px; color: #3A3746">Meja 12 · 14 Des 2026 · No. KUH-0412</p></div>
+<div style="padding: 6px 22px 0">
+<sc-for list="{{ronde}}" as="r" hint-placeholder-count="2"><div style="padding: 12px 0; border-bottom: 1px dashed #C9C7D2; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span>{{r.t}}</span><span>{{r.via}}</span></div><sc-for list="{{r.items}}" as="i" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>{{i.n}}</span><span>{{i.p}}</span></div></sc-for><div style="display: flex; justify-content: space-between; font-size: 13px; color: #3A3746"><span>Service 5% + PB1 10%</span><span>{{r.pajak}}</span></div><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span>Dibayar</span><span>{{r.total}}</span></div></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 8px; border-top: 3px solid #14121C"><span style="font-size: 17px; font-weight: 800">Total dibayar</span><span style="font-size: 26px; font-weight: 800">Rp153.615</span></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #5E5B6A; text-align: center">Lunas. Pesanan dari HP lain punya struk sendiri.</p>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; gap: 10px">
+<a href="#" style="flex: 1; height: 52px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #14121C; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; text-decoration: none">Simpan struk</a>
+<a href="MMenu.dc.html" style="flex: 1; height: 52px; border-radius: 16px; background: #14121C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; text-decoration: none">Selesai</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { ronde: [
+{ t: 'Ronde 1 · 19.43', via: 'QRIS', pajak: 'Rp14.725', total: 'Rp109.725', items: [{ n: '1× Mie Kuah Tom Yum', p: 'Rp39.000' }, { n: '1× Rice Bowl Cakalang', p: 'Rp32.000' }, { n: '2× Es Teh Jeruk', p: 'Rp24.000' }] },
+{ t: 'Ronde 2 · 20.06', via: 'QRIS', pajak: 'Rp5.890', total: 'Rp43.890', items: [{ n: '1× Pangsit Goreng', p: 'Rp18.000' }, { n: '1× Es Kopi Susu', p: 'Rp20.000' }] }
+] };
+}
+}
+</script>
+</body>
+</html>

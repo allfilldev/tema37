@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Layar dapur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #F2F2F6; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<dc-import name="StafBar" active="dapur" hint-size="1280px,64px"></dc-import>
+<div style="padding: 16px 24px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="3"><section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 36px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">{{col.t}} <span style="font-weight: 600; color: #5E5B6A">· {{col.n}}</span></h2><span style="font-size: 12px; color: #3A3746">{{col.hint}}</span></div>
+<sc-for list="{{col.items}}" as="k" hint-placeholder-count="2"><article style="background: #FFFFFF; border-radius: 18px; border-top: 5px solid {{k.edge}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><p style="margin: 0; font-size: 20px; font-weight: 800">{{k.meja}} <span style="font-size: 14px; font-weight: 600; color: #3A3746">· {{k.ronde}}</span></p><span style="font-size: 13px; font-weight: 800; color: {{k.tc}}">{{k.lama}}</span></div>
+<sc-for list="{{k.items}}" as="i" hint-placeholder-count="2"><div><p style="margin: 0; font-size: 16px; font-weight: 700"><span style="color: #6A1DB5">{{i.q}}×</span> {{i.n}}</p><sc-if value="{{i.c}}" hint-placeholder-val="{{false}}"><p style="margin: 1px 0 0 22px; font-size: 13px; color: #3A3746">{{i.c}}</p></sc-if></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px"><span style="font-size: 12px; color: #5E5B6A">{{k.info}}</span><button onClick="{{k.next}}" style="height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: {{k.bbg}}; color: {{k.bfg}}; font-size: 14px; font-weight: 800">{{k.aksi}}</button></div>
+</article></sc-for>
+</section></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { t: [
+{ id: 1, meja: 'Meja 12', ronde: 'Ronde 2', jam: 20 * 60 + 6, bayar: 'QRIS', st: 0, items: [{ q: 1, n: 'Pangsit Goreng', c: '' }, { q: 1, n: 'Es Kopi Susu', c: 'Es normal' }] },
+{ id: 2, meja: 'Meja 7', ronde: 'Ronde 1', jam: 20 * 60 + 4, bayar: 'QRIS', st: 0, items: [{ q: 2, n: 'Mie Kuah Ayam Jamur', c: 'Pedas 1 · Biasa' }, { q: 1, n: 'Teh Tarik', c: '' }] },
+{ id: 3, meja: 'Meja 3', ronde: 'Ronde 1', jam: 20 * 60 + 2, bayar: 'Tunai', st: 0, items: [{ q: 1, n: 'Rice Bowl Sapi Lada Hitam', c: 'Pedas 2 · Jumbo' }, { q: 1, n: 'Es Jeruk Peras', c: '' }] },
+{ id: 4, meja: 'Meja 15', ronde: 'Ronde 2', jam: 19 * 60 + 55, bayar: 'QRIS', st: 1, items: [{ q: 1, n: 'Mie Kuah Tom Yum', c: 'Pedas 3 · + Telur rebus · tanpa daun bawang' }] },
+{ id: 5, meja: 'Meja 9', ronde: 'Ronde 1', jam: 19 * 60 + 52, bayar: 'QRIS', st: 1, items: [{ q: 2, n: 'Mie Yamin Ayam', c: 'Pedas 0' }, { q: 2, n: 'Es Teh Jeruk', c: '' }] },
+{ id: 6, meja: 'Meja 12', ronde: 'dari HP lain', jam: 19 * 60 + 58, bayar: 'Tunai', st: 2, items: [{ q: 1, n: 'Mie Kuah Bakso Sapi', c: 'Pedas 1' }, { q: 1, n: 'Es Teh Jeruk', c: '' }] }
+] };
+}
+renderVals() {
+const now = 20 * 60 + 8;
+const C = [['Baru dibayar', 'Urut dari yang paling lama', 'Mulai masak', '#8B2FE0', '#8B2FE0', '#FFFFFF'], ['Dimasak', 'Ketuk saat siap diantar', 'Siap', '#C4A1F2', '#14121C', '#FFFFFF'], ['Siap diantar', 'Pelayan ambil di pass', 'Sudah diantar', '#1E9E57', '#E7F5EC', '#1E7A45']];
+const move = (id) => this.setState({ t: this.state.t.map((x) => (x.id === id ? Object.assign({}, x, { st: x.st + 1 }) : x)) });
+const cols = C.map((c, ci) => {
+const items = this.state.t.filter((x) => x.st === ci).sort((a, b) => a.jam - b.jam).map((x) => {
+const m = now - x.jam;
+return { meja: x.meja, ronde: x.ronde, items: x.items, lama: m + ' mnt', tc: m >= 12 ? '#B42318' : '#3A3746', info: 'Lunas · ' + x.bayar, aksi: c[2], edge: c[3], bbg: c[4], bfg: c[5], next: () => move(x.id) };
+});
+return { t: c[0], n: items.length, hint: c[1], items: items };
+});
+return { cols: cols };
+}
+}
+</script>
+</body>
+</html>

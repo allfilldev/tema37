@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Alur HP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#8B2FE0}a:hover{color:#6A1DB5}
+.ph{width:200px;height:400px;box-sizing:border-box;border:2px solid #14121C;border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:#FFFFFF}
+.tx{margin:0;font-size:10px;line-height:1.4;color:#3A3746}
+.ln{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:#14121C}
+.chip{padding:4px 8px;border-radius:99px;font-size:9.5px;white-space:nowrap;background:#F2F2F6;color:#14121C}
+.b2{border:1.5px solid #14121C;border-radius:12px;padding:8px;font-size:10.5px;font-weight:700;text-align:center}
+.box{background:#F2F2F6;border-radius:10px;padding:8px;font-size:10px;line-height:1.4;white-space:pre-line;color:#14121C}
+.th{width:34px;height:34px;border-radius:8px;background:#E2E2E9;flex-shrink:0}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 60px; display: flex; flex-direction: column; gap: 48px; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6B6878">Kuah · Storyboard · Alur HP</p>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 800">Dari kartu QR sampai bayar di kasir</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3746">Wireframe, bukan desain akhir. Nav bawah: Menu, Pesanan, Tagihan, Panggil. Contoh angka memakai PB1 10% dan service 5%, keduanya bisa dimatikan di file konten.</p>
+</div>
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 26px; font-weight: 800">{{sec.title}}</h2><p style="margin: 0; font-size: 14px; color: #3A3746">{{sec.sub}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px">
+<sc-for list="{{sec.frames}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="ph">
+<sc-for list="{{f.rows}}" as="r" hint-placeholder-count="6">
+<sc-if value="{{r.k_top}}" hint-placeholder-val="{{false}}"><div style="background: #14121C; color: #FFFFFF; border-radius: 10px; padding: 8px 10px; font-size: 10px; font-weight: 600">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_search}}" hint-placeholder-val="{{false}}"><div style="border: 1px solid #CFCFD8; border-radius: 10px; padding: 7px 10px; font-size: 10px; color: #55525F">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_chips}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 4px; overflow: hidden"><sc-for list="{{r.c}}" as="c" hint-placeholder-count="4"><sc-if value="{{c.on}}" hint-placeholder-val="{{false}}"><span class="chip" style="background: {{accent}}; color: #FFFFFF; font-weight: 700">{{c.t}}</span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{true}}"><span class="chip">{{c.t}}</span></sc-if></sc-for></div></sc-if>
+<sc-if value="{{r.k_h}}" hint-placeholder-val="{{false}}"><p style="margin: 2px 0 0; font-size: 12px; font-weight: 800">{{r.t}}</p></sc-if>
+<sc-if value="{{r.k_lbl}}" hint-placeholder-val="{{false}}"><p style="margin: 2px 0 0; font-size: 9.5px; font-weight: 700; color: #55525F">{{r.t}}</p></sc-if>
+<sc-if value="{{r.k_txt}}" hint-placeholder-val="{{true}}"><p class="tx">{{r.t}}</p></sc-if>
+<sc-if value="{{r.k_item}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; align-items: center"><div class="th"></div><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 10.5px; font-weight: 700">{{r.t}}</p><p style="margin: 0; font-size: 10px">{{r.p}} <sc-if value="{{r.tag}}" hint-placeholder-val="{{false}}"><span style="font-size: 8.5px; font-weight: 700; color: {{accent}}">· {{r.tag}}</span></sc-if></p></div><span style="width: 22px; height: 22px; border-radius: 99px; background: {{accent}}; color: #FFFFFF; font-size: 14px; line-height: 22px; text-align: center; flex-shrink: 0">+</span></div></sc-if>
+<sc-if value="{{r.k_off}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; align-items: center; opacity: .5"><div class="th"></div><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 10.5px; font-weight: 700">{{r.t}}</p><p style="margin: 0; font-size: 10px; font-weight: 700">{{r.p}}</p></div></div></sc-if>
+<sc-if value="{{r.k_btn}}" hint-placeholder-val="{{false}}"><div style="background: {{accent}}; color: #FFFFFF; border-radius: 12px; padding: 9px 8px; font-size: 10.5px; font-weight: 700; text-align: center">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_btn2}}" hint-placeholder-val="{{false}}"><div class="b2">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_big}}" hint-placeholder-val="{{false}}"><p style="margin: 4px 0; font-size: 30px; line-height: 1; font-weight: 800; text-align: center">{{r.t}}</p></sc-if>
+<sc-if value="{{r.k_qr}}" hint-placeholder-val="{{false}}"><div style="width: 96px; height: 96px; margin: 6px auto; box-sizing: border-box; border: 8px solid #14121C; border-radius: 6px; background: repeating-linear-gradient(90deg, #14121C 0 6px, #FFFFFF 6px 12px)"></div></sc-if>
+<sc-if value="{{r.k_photo}}" hint-placeholder-val="{{false}}"><div style="height: 70px; border-radius: 10px; background: #E2E2E9; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #55525F">Foto item</div></sc-if>
+<sc-if value="{{r.k_box}}" hint-placeholder-val="{{false}}"><div class="box">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_line}}" hint-placeholder-val="{{false}}"><div class="ln"><span>{{r.t}}</span><span style="font-weight: 600; white-space: nowrap">{{r.p}}</span></div></sc-if>
+<sc-if value="{{r.k_total}}" hint-placeholder-val="{{false}}"><div class="ln" style="font-size: 12px; font-weight: 800; border-top: 1.5px solid #14121C; padding-top: 6px"><span>{{r.t}}</span><span>{{r.p}}</span></div></sc-if>
+<sc-if value="{{r.k_grid}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{r.c}}" as="c" hint-placeholder-count="4"><div style="background: #F2F2F6; border-radius: 12px; height: 46px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 700; padding: 0 4px">{{c.t}}</div></sc-for></div></sc-if>
+<sc-if value="{{r.k_sp}}" hint-placeholder-val="{{false}}"><div style="flex: 1"></div></sc-if>
+<sc-if value="{{r.k_scrim}}" hint-placeholder-val="{{false}}"><div style="background: #55525F; color: #FFFFFF; border-radius: 8px; padding: 5px 8px; font-size: 9px; text-align: center">{{r.t}}</div></sc-if>
+<sc-if value="{{r.k_bar}}" hint-placeholder-val="{{false}}"><div style="background: {{accent}}; color: #FFFFFF; border-radius: 12px; padding: 9px 10px; font-size: 10px; font-weight: 700; display: flex; justify-content: space-between"><span>{{r.t}}</span><span>{{r.p}}</span></div></sc-if>
+<sc-if value="{{r.k_nav}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #CFCFD8; padding-top: 7px; margin-top: auto"><sc-for list="{{r.c}}" as="c" hint-placeholder-count="4"><sc-if value="{{c.on}}" hint-placeholder-val="{{false}}"><span style="font-size: 9px; font-weight: 800; text-align: center; color: {{accent}}">{{c.t}}</span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{true}}"><span style="font-size: 9px; text-align: center; color: #55525F">{{c.t}}</span></sc-if></sc-for></div></sc-if>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; font-weight: 800">{{f.id}} · {{f.title}}</p>
+<p style="margin: 0; font-size: 11px; line-height: 1.45; color: #3A3746">{{f.note}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8B2FE0","options":["#8B2FE0","#C9341F","#14121C"]},"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = (k, t, p, x) => Object.assign({ ['k_' + k]: true, t: t, p: p }, x || {});
+const chips = (arr) => R('chips', '', '', { c: arr.map((s) => ({ t: s.replace('*', ''), on: s.endsWith('*'), off: !s.endsWith('*') })) });
+const grid = (arr) => R('grid', '', '', { c: arr.map((t) => ({ t: t })) });
+const nav = (i) => R('nav', '', '', { c: ['Menu', 'Pesanan', 'Tagihan', 'Panggil'].map((t, j) => ({ t: t, on: j === i, off: j !== i })) });
+const txt = (t) => R('txt', t);
+const top = (t) => R('top', t);
+const h = (t) => R('h', t);
+const line = (t, p) => R('line', t, p);
+const btn = (t) => R('btn', t);
+const btn2 = (t) => R('btn2', t);
+const box = (t) => R('box', t);
+const item = (t, p, tag) => R('item', t, p, { tag: tag || '' });
+const off = (t, p) => R('off', t, p);
+const sp = R('sp');
+const cats = chips(['Rekomendasi*', 'Mie', 'Rice bowl', 'Camilan', 'Minum']);
+const sections = [
+{ title: 'A · Pesan per ronde', sub: 'Dari scan sampai ronde masuk Tagihan. Keranjang hanya berisi ronde yang sedang disusun.', frames: [
+{ id: 'A1', title: 'Kartu QR di meja', note: 'Kartu dicetak dari /cetak-meja. Isinya tautan /?meja=12. Tanpa aplikasi, tanpa akun.', rows: [sp, h('Kuah'), txt('Duduk, pindai, pesan.'), R('qr'), R('big', 'Meja 12'), txt('Arahkan kamera HP ke kode ini.'), sp] },
+{ id: 'A2', title: 'Masuk dari QR', note: 'Nomor meja dicek ke daftar meja di file konten. Panduan muncul sekali per sesi dan bisa ditutup. CTA tema kecil di bawah.', rows: [top('Meja 12 · Buka sampai 22.00'), box('Kamu di Meja 12. Pesan dari sini, bayar di kasir.'), h('Cara pakai'), txt('1  Pilih menu, atur sesuai selera'), txt('2  Kirim pesanan per ronde'), txt('3  Bayar di kasir saat selesai'), sp, btn('Mulai pesan'), R('lbl', 'Pesan tema ini · All Fill Dev')] },
+{ id: 'A3', title: 'Menu', note: 'Chip kategori menempel saat scroll. Rekomendasi di atas. Foto kecil 56 px, lazy-load. Label Favorit, Pedas, Baru, Vegetarian. Item habis tetap tampil, redup.', rows: [top('Meja 12 · Dapur sampai 21.30'), R('search', 'Cari mie, rice bowl, minuman'), cats, h('Rekomendasi'), item('Mie Kuah Ayam Jamur', 'Rp28.000', 'Favorit'), item('Rice Bowl Cakalang', 'Rp32.000', 'Pedas'), h('Mie'), item('Mie Kuah Tom Yum', 'Rp30.000', 'Baru'), off('Mie Goreng Udang', 'Habis hari ini'), nav(0)] },
+{ id: 'A4', title: 'Detail item', note: 'Bottom sheet di atas menu. Harga di tombol ikut berubah. Pilihan wajib dan opsional diatur di file konten.', rows: [R('scrim', 'Bottom sheet · menu di belakang'), R('photo'), h('Mie Kuah Tom Yum'), R('lbl', 'Level pedas'), chips(['0', '1', '2*', '3', '4']), R('lbl', 'Porsi'), chips(['Biasa', 'Jumbo +Rp5.000*']), R('lbl', 'Topping'), line('+ Telur rebus', 'Rp4.000'), line('+ Bakso ikan', 'Rp6.000'), txt('Catatan: tanpa daun bawang'), btn('−  1  +   Tambah · Rp39.000')] },
+{ id: 'A5', title: 'Bar ronde', note: 'Bar di atas nav, selalu di area jempol. Tab Pesanan diberi angka item.', rows: [top('Meja 12 · Dapur sampai 21.30'), cats, item('Mie Kuah Ayam Jamur', 'Rp28.000', 'Favorit'), item('Rice Bowl Cakalang', 'Rp32.000', 'Pedas'), item('Es Teh Jeruk', 'Rp12.000', ''), sp, R('bar', 'Ronde 1 · 4 item', 'Rp95.000'), nav(0)] },
+{ id: 'A6', title: 'Pesanan ronde ini', note: 'Kustomisasi satu baris di bawah item. Pajak dan service belum dihitung di sini, hanya di Tagihan.', rows: [top('Pesanan · Ronde 1'), line('1× Mie Kuah Tom Yum', 'Rp39.000'), txt('Pedas 2 · Jumbo · Telur · tanpa daun bawang'), line('1× Rice Bowl Cakalang', 'Rp32.000'), txt('Pedas 1'), line('2× Es Teh Jeruk', 'Rp24.000'), txt('Ubah  ·  Hapus'), R('total', 'Subtotal ronde', 'Rp95.000'), sp, btn('Kirim pesanan ronde 1'), nav(1)] },
+{ id: 'A7', title: 'Pilih cara kirim', note: 'Hanya muncul kalau dua cara aktif di file konten. Kalau satu, langsung ke cara itu.', rows: [R('scrim', 'Bottom sheet · pesanan di belakang'), sp, h('Kirim ronde 1 ke kasir'), txt('Pilih cara yang dipakai kedai ini. Kalau ragu, tanya pelayan.'), btn('Kirim ke WhatsApp kasir'), btn2('Tunjukkan ke pelayan')] },
+{ id: 'A8', title: 'WhatsApp kasir', note: 'Pesan terisi lewat wa.me. Pengunjung sendiri yang menekan Kirim di WhatsApp.', rows: [top('WhatsApp · Kasir Kuah'), sp, box('MEJA 12 · RONDE 1\n1× Mie Kuah Tom Yum\n   Pedas 2, Jumbo, + Telur\n   Catatan: tanpa daun bawang\n1× Rice Bowl Cakalang\n   Pedas 1\n2× Es Teh Jeruk\nSubtotal Rp95.000'), btn2('Kirim')] },
+{ id: 'A9', title: 'Struk di layar', note: 'Tanpa nav, huruf besar, kontras penuh. Layar dijaga tetap menyala jika browser mendukung.', rows: [txt('Tunjukkan ke pelayan'), R('big', 'MEJA 12'), h('Ronde 1 · 19.42'), line('1× Mie Kuah Tom Yum', ''), txt('Pedas 2 · Jumbo · + Telur · tanpa daun bawang'), line('1× Rice Bowl Cakalang', ''), txt('Pedas 1'), line('2× Es Teh Jeruk', ''), sp, btn('Pelayan sudah mencatat')] },
+{ id: 'A10', title: 'Kembali dari WhatsApp', note: 'Ronde baru tercatat setelah dikonfirmasi, supaya Tagihan tidak berisi pesanan yang batal dikirim.', rows: [R('scrim', 'Bottom sheet · saat kembali ke tab'), sp, h('Ronde 1 sudah terkirim?'), txt('Web ini tidak bisa mengecek WhatsApp. Pastikan pesannya sudah kamu kirim.'), btn('Sudah, catat ke Tagihan'), btn2('Belum, buka WhatsApp lagi')] },
+{ id: 'A11', title: 'Ronde tercatat', note: 'Keranjang kosong lagi. Pesan konfirmasi tampil beberapa detik, lalu menu siap untuk ronde 2.', rows: [top('Meja 12 · Dapur sampai 21.30'), box('Ronde 1 masuk Tagihan. Lapar lagi? Tambah kapan saja.'), cats, item('Pangsit Goreng', 'Rp18.000', 'Favorit'), item('Es Kopi Susu', 'Rp20.000', 'Baru'), item('Rice Bowl Tahu Lada', 'Rp26.000', 'Vegetarian'), nav(0)] }
+] },
+{ title: 'B · Tagihan dan patungan', sub: 'Semua ronde di HP ini. Angkanya perkiraan, tagihan resmi tetap dari kasir.', frames: [
+{ id: 'B1', title: 'Tagihan', note: 'PB1 dan service masing-masing bisa dimatikan, persentase dari file konten. Contoh: service dari subtotal, PB1 dari subtotal + service.', rows: [top('Tagihan · Meja 12'), box('Perkiraan dari HP ini. Tagihan resmi dari kasir.'), line('Ronde 1 · 19.42', 'Rp95.000'), line('Ronde 2 · 20.05', 'Rp38.000'), line('Subtotal', 'Rp133.000'), line('Service 5%', 'Rp6.650'), line('PB1 10%', 'Rp13.965'), R('total', 'Total', 'Rp153.615'), btn('Patungan'), btn2('Bayar di kasir'), nav(2)] },
+{ id: 'B2', title: 'Bagi rata', note: 'Pembulatan ke atas per Rp100 (diatur di file konten), selisihnya ditulis. Kirim rincian ke grup bersifat opsional.', rows: [top('Patungan'), chips(['Bagi rata*', 'Per item']), h('Berapa orang?'), R('big', '−  3  +'), line('Total', 'Rp153.615'), R('total', 'Per orang', 'Rp51.300'), txt('Dibulatkan. Terkumpul Rp153.900, lebih Rp285.'), sp, btn('Kirim rincian ke WhatsApp'), nav(2)] },
+{ id: 'B3', title: 'Per item', note: 'Item jumlah 2 dipecah per porsi. Satu item bisa dibagi ke beberapa orang. Pajak dan service dibagi sebanding subtotal tiap orang.', rows: [top('Patungan'), chips(['Bagi rata', 'Per item*']), chips(['Orang 1*', 'Orang 2', 'Orang 3', '+']), txt('Ketuk item untuk Orang 1'), line('Mie Kuah Tom Yum', 'Orang 1'), line('Rice Bowl Cakalang', 'Orang 2'), line('Es Teh Jeruk 1/2', 'Orang 1'), line('Es Teh Jeruk 2/2', 'Orang 3'), line('Pangsit Goreng', 'Dibagi 3'), line('Es Kopi Susu', 'Belum dipilih'), sp, btn('Lihat per orang'), nav(2)] },
+{ id: 'B4', title: 'Bayar di kasir', note: 'Metode dari file konten. QRIS dipindai di kasir. Tidak ada pembayaran di web.', rows: [top('Bayar di kasir'), txt('Bawa HP ke kasir dan tunjukkan struk tagihan.'), grid(['Tunai', 'QRIS', 'Kartu debit', 'Kartu kredit']), box('Total perkiraan Rp153.615. Kasir menghitung ulang dari pesanan yang tercatat.'), sp, btn('Tampilkan struk tagihan'), nav(2)] },
+{ id: 'B5', title: 'Gabungkan HP lain', note: 'Penjelasan terang soal localStorage. Gabung lewat struk atau kasir. Tautan gabung dibahas di diskusi.', rows: [top('Pesan dari beberapa HP?'), txt('Tiap HP menyimpan tagihannya sendiri. HP teman di meja yang sama tidak otomatis tergabung.'), h('Cara menggabungkan'), txt('1  Tiap HP buka struk tagihan'), txt('2  Tunjukkan semuanya ke kasir'), txt('3  Kasir menjumlahkan per meja'), sp, btn2('Tampilkan struk tagihan HP ini'), nav(2)] },
+{ id: 'B6', title: 'Struk tagihan', note: 'Setelah bayar, HP dikosongkan manual. Sesi juga berakhir otomatis setelah beberapa jam (file konten).', rows: [R('big', 'MEJA 12'), h('Tagihan HP ini · 2 ronde'), line('Ronde 1', 'Rp95.000'), line('Ronde 2', 'Rp38.000'), line('Service + PB1', 'Rp20.615'), R('total', 'Total perkiraan', 'Rp153.615'), txt('Dibuat 20.31 · bukan bukti bayar'), sp, btn('Sudah bayar, kosongkan HP ini')] }
+] },
+{ title: 'C · Panggil pelayan dan kondisi khusus', sub: 'Semua kondisi dari file konten: daftar meja, jam buka, jam dapur, status habis.', frames: [
+{ id: 'C1', title: 'Panggil pelayan', note: 'Satu ketuk membuka WhatsApp kasir: "Meja 12: minta air putih". Jeda singkat antar panggilan supaya tidak dobel.', rows: [top('Panggil pelayan · Meja 12'), grid(['Minta air', 'Alat makan', 'Tisu', 'Minta tagihan', 'Lainnya']), txt('Lainnya: ketik pesan singkat, maksimal satu kalimat.'), box('Pesan dikirim lewat WhatsApp kasir dengan nomor meja.'), nav(3)] },
+{ id: 'C2', title: 'Meja tidak valid', note: '?meja kosong atau tidak ada di daftar meja. Usulan: tetap bisa lihat menu tanpa tombol tambah.', rows: [sp, R('big', '?'), h('Kartu QR-nya nggak kebaca'), txt('Minta kartu QR ke kasir, ya. Nomor meja dibutuhkan supaya pesanan sampai.'), sp, btn2('Lihat menu saja')] },
+{ id: 'C3', title: 'Tutup', note: 'Jam buka per hari dari file konten, dihitung WIB. Tombol tambah dan kirim nonaktif.', rows: [top('Kuah · Tutup'), sp, h('Kuah sedang tutup'), txt('Buka lagi Senin pukul 07.00.'), box('Senin sampai Sabtu\n07.00 sampai 22.00'), sp, btn2('Lihat menu')] },
+{ id: 'C4', title: 'Dapur tutup', note: 'Usulan: kategori bisa ditandai tetap bisa dipesan setelah dapur tutup. Kalau tidak dipakai, semua pemesanan berhenti di jam dapur.', rows: [top('Meja 12 · Dapur tutup'), box('Dapur sudah tutup. Minuman masih bisa sampai 22.00.'), chips(['Minum*', 'Mie', 'Rice bowl']), item('Es Teh Jeruk', 'Rp12.000', ''), item('Es Kopi Susu', 'Rp20.000', 'Baru'), off('Mie Kuah Tom Yum', 'Dapur tutup'), off('Rice Bowl Cakalang', 'Dapur tutup'), nav(0)] },
+{ id: 'C5', title: 'Info kedai', note: 'Dibuka dari ikon info di header. ShowcaseCTA kecil hanya di sini dan di layar awal.', rows: [top('Info · Kuah'), txt('Pd. Bukit Agung No.1 Blok H, Sumurboto, Banyumanik, Semarang'), txt('Senin sampai Sabtu, 07.00 sampai 22.00'), h('Tentang web ini'), txt('Tagihan perkiraan dan hanya tersimpan di HP ini. Status pesanan tanya ke pelayan.'), sp, btn2('Pesan tema ini · All Fill Dev')] },
+{ id: 'C6', title: 'Desktop dan /cetak-meja', note: 'Desktop: tampilan HP di tengah (430 px) dengan pesan kecil. /cetak-meja: noindex, QR dibuat di browser, 6 kartu per A4.', rows: [box('Buka di HP untuk pengalaman terbaik.'), h('Cetak kartu meja'), txt('20 meja dari file konten'), grid(['Meja 1', 'Meja 2', 'Meja 3', 'Meja 4']), sp, btn('Cetak')] }
+] }
+];
+return { accent: this.props.accent ?? '#8B2FE0', sections: sections };
+}
+}
+</script>
+</body>
+</html>

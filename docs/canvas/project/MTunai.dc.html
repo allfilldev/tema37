@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Bayar tunai di kasir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+<div style="padding: 18px 22px 0"><a href="MBayar.dc.html" style="font-size: 15px; font-weight: 700; color: #6A1DB5; text-decoration: none">‹ Ganti cara bayar</a></div>
+<div style="padding: 22px 22px 0; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 15px; font-weight: 700">Bayar tunai di kasir</p>
+<p style="margin: 0; font-size: 15px; color: #3A3746">Tunjukkan kode ini ke kasir.</p>
+</div>
+<div style="margin: 16px 22px 0; padding: 24px 0; border-top: 3px solid #14121C; border-bottom: 3px solid #14121C; text-align: center">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #5E5B6A">Kode pesanan</p>
+<p style="margin: 6px 0 0; font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: 0.02em">R12-1</p>
+<p style="margin: 12px 0 0; font-size: 26px; font-weight: 800">Rp109.725</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #3A3746">Meja 12 · Ronde 1 · 4 item</p>
+</div>
+<div style="margin: 18px 22px 0; padding: 14px 16px; border-radius: 16px; background: #F3EAFD; display: flex; align-items: center; gap: 12px"><span style="width: 12px; height: 12px; flex-shrink: 0; border-radius: 99px; background: #8B2FE0"></span><span style="font-size: 14px; line-height: 1.45"><b>Menunggu konfirmasi kasir.</b> Pesanan masuk dapur begitu kasir menerima pembayaran.</span></div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; flex-direction: column; gap: 10px">
+<a href="MBerhasil.dc.html" style="height: 52px; border-radius: 16px; background: #14121C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; text-decoration: none">Simulasikan kasir konfirmasi (demo)</a>
+<a href="MQris.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #6A1DB5; text-decoration: none">Ganti ke QRIS</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

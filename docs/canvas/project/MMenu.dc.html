@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuah · Menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.afd{-webkit-mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat;mask:url(/_blob/ce0c04460f671a8209a74c5a5ca859ec) center/contain no-repeat}
+a{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 3330px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; color: #14121C; font-variant-numeric: tabular-nums">
+
+<header style="padding: 14px 20px 0; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px"><span class="afd" style="display: block; width: 28px; height: 20px; background-color: #8B2FE0"></span><span style="font-size: 17px; font-weight: 800">Kuah</span></div>
+<a href="MInfo.dc.html" aria-label="Info kedai" style="width: 40px; height: 40px; border-radius: 99px; background: #F2F2F6; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14121C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></a>
+</header>
+<div style="padding: 10px 20px 0; display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Meja 12</h1>
+<p style="margin: 0; font-size: 15px; color: #3A3746">Duduk, pindai, pesan. Bayar sekali di kasir.</p>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5E5B6A; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #1E9E57"></span>Buka sampai 22.00 · dapur sampai 21.30</p>
+</div>
+<label style="margin: 14px 20px 0; display: flex; align-items: center; gap: 10px; background: #F2F2F6; border-radius: 14px; padding: 0 14px; height: 48px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A3746" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input placeholder="Lagi pengin apa?" aria-label="Cari menu" style="border: 0; outline: 0; font: inherit; font-size: 15px; flex: 1; min-width: 0; background: transparent"></label>
+
+<div style="display: flex; gap: 22px; padding: 12px 20px 0; border-bottom: 1px solid #EFEEF3; overflow: hidden; background: #FFFFFF">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><span style="flex-shrink: 0; padding: 10px 0 11px; font-size: 15px; font-weight: {{c.w}}; color: {{c.col}}; border-bottom: 3px solid {{c.line}}">{{c.t}}</span></sc-for>
+</div>
+
+<div style="padding: 18px 0 0 20px">
+<h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 800">Rekomendasi</h2>
+<div style="display: flex; gap: 12px; overflow: hidden">
+<sc-for list="{{rek}}" as="it" hint-placeholder-count="3"><a href="MDetail.dc.html" style="flex-shrink: 0; width: 158px; text-decoration: none; color: #14121C; display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 140px; border-radius: 20px; background: {{it.bg}}; display: flex; align-items: center; justify-content: center"><img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px"><span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #FFFFFF; color: {{it.tfg}}">{{it.tag}}</span><span style="position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 99px; background: #8B2FE0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3">{{it.n}}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 800">{{it.p}}</p>
+</a></sc-for>
+</div>
+</div>
+
+<a href="MDetail.dc.html" style="margin: 22px 20px 0; padding: 16px; border-radius: 20px; background: #14121C; color: #FFFFFF; display: flex; gap: 14px; align-items: center; text-decoration: none">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #C4A1F2">Penawaran</span><span style="font-size: 17px; font-weight: 800">Paket Berdua</span><span style="font-size: 13px; line-height: 1.4; color: #E6E4EE">2 Mie Kuah Ayam Jamur + 2 Es Teh Jeruk</span><span style="font-size: 15px; font-weight: 800; margin-top: 2px">Rp75.000 <span style="font-size: 13px; font-weight: 500; color: #B8B5C4; text-decoration: line-through">Rp80.000</span></span></div>
+<div style="width: 96px; height: 96px; flex-shrink: 0; position: relative"><img src="/_blob/df5c95b5a9b56241697f9556bb1c40ec" alt="Paket Berdua" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></div>
+</a>
+
+<sc-for list="{{secs}}" as="s" hint-placeholder-count="4">
+<div style="padding: 26px 20px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 800">{{s.t}}</h2><span style="font-size: 13px; color: #5E5B6A">{{s.n}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px">
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="2"><a href="MDetail.dc.html" style="text-decoration: none; color: #14121C; display: flex; flex-direction: column; gap: 6px; opacity: {{it.op}}">
+<div style="position: relative; height: 140px; border-radius: 20px; background: #F2F2F6; display: flex; align-items: center; justify-content: center"><img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px"><sc-if value="{{it.tag}}" hint-placeholder-val="{{true}}"><span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #FFFFFF; color: {{it.tfg}}">{{it.tag}}</span></sc-if><sc-if value="{{it.ok}}" hint-placeholder-val="{{true}}"><span style="position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 99px; background: #8B2FE0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></sc-if></div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3">{{it.n}}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 800">{{it.p}}</p>
+</a></sc-for>
+</div>
+</div>
+</sc-for>
+
+<p style="margin: 28px 20px 0; font-size: 12px; line-height: 1.5; color: #5E5B6A; text-align: center">Harga sudah termasuk bahan. Service dan PB1 dihitung di Tagihan.</p>
+
+<div style="position: absolute; left: 12px; bottom: 14px; width: 366px; height: 66px"><dc-import name="Dock" active="menu" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3330}}'>
+class Component extends DCLogic {
+renderVals() {
+const B = '/_blob/';
+const fg = { Favorit: '#6A1DB5', Pedas: '#B42318', Baru: '#14121C', Vegetarian: '#1E7A45', Habis: '#3A3746' };
+const it = (n, p, tag, img, habis, bg) => ({ n: n, p: habis ? 'Habis hari ini' : p, tag: tag, tfg: fg[tag] || '#14121C', img: B + img, bg: bg || '#F2F2F6', op: habis ? '0.5' : '1', ok: !habis });
+const I = { jamur: 'e40593c477c4077014122c6fbbbe72ee', tomyum: 'b15957d62f5dbfdd3474d790fb647aed', bakso: '1b7299655a78e332c6665c9fc8c69b57', goreng: '239fcfee9b842bc761692eccb64d9e15', pangsitmie: '545fb55651c91c7b6c889291818a6d99', yamin: 'e1db349ea6839e0ffea80ff381d8419d', cakalang: '525066584e300966cc6dc75d09bc9c92', tahu: 'e3c875874f059fc9ca83dad1c7e9f7b0', matah: 'e4b33976cba73480bd3959c9d508a2eb', sapi: '2c79ff430d96387ac1090c038d52d291', pangsit: 'bc300c1646a1f31ae450e84d35d8563b', lumpia: 'a8afbbde9b5b53f1ee4f81490c0cbecb', tahucabai: '29c49b9a89d3ce94fbf1af0280a1bb61', bakwan: '1c669a49a64a62c64de1755ef15a9d19', teh: '570c152d86e1161c9461aa77a71d9d6a', kopi: 'e13ff03b5eda5926efbf3ea5778de172', jeruk: 'e20951a792d2404ad3614e44c7120707', tarik: '9934fd3a1a106f49d702ca70ee9102bb', coklat: '3f12846d23a602193206e658e01c90fd', puding: '9eb239c86efab1b5591fad8c6a63acd2', teler: '1030b9b1ff38633f518c2b991aac4873' };
+const rek = [it('Mie Kuah Ayam Jamur', 'Rp28.000', 'Favorit', I.jamur, false, '#F3EAFD'), it('Rice Bowl Cakalang', 'Rp32.000', 'Pedas', I.cakalang), it('Es Kopi Susu', 'Rp20.000', 'Baru', I.kopi)];
+const secs = [
+{ t: 'Mie', n: '6 menu', items: [it('Mie Kuah Ayam Jamur', 'Rp28.000', 'Favorit', I.jamur), it('Mie Kuah Tom Yum', 'Rp30.000', 'Pedas', I.tomyum), it('Mie Kuah Bakso Sapi', 'Rp30.000', '', I.bakso), it('Mie Kuah Pangsit', 'Rp30.000', '', I.pangsitmie), it('Mie Yamin Ayam', 'Rp27.000', 'Favorit', I.yamin), it('Mie Goreng Udang', 'Rp32.000', 'Habis', I.goreng, true)] },
+{ t: 'Rice bowl', n: '4 menu', items: [it('Rice Bowl Cakalang', 'Rp32.000', 'Pedas', I.cakalang), it('Rice Bowl Ayam Sambal Matah', 'Rp30.000', 'Favorit', I.matah), it('Rice Bowl Sapi Lada Hitam', 'Rp35.000', 'Baru', I.sapi), it('Rice Bowl Tahu Lada', 'Rp26.000', 'Vegetarian', I.tahu)] },
+{ t: 'Camilan', n: '4 menu', items: [it('Pangsit Goreng', 'Rp18.000', 'Favorit', I.pangsit), it('Lumpia Udang', 'Rp20.000', '', I.lumpia), it('Tahu Cabai Garam', 'Rp18.000', 'Pedas', I.tahucabai), it('Bakwan Jagung', 'Rp15.000', 'Vegetarian', I.bakwan)] },
+{ t: 'Minuman', n: '5 menu', items: [it('Es Teh Jeruk', 'Rp12.000', '', I.teh), it('Es Kopi Susu', 'Rp20.000', 'Baru', I.kopi), it('Es Jeruk Peras', 'Rp14.000', '', I.jeruk), it('Teh Tarik', 'Rp16.000', '', I.tarik), it('Es Cokelat', 'Rp18.000', '', I.coklat)] },
+{ t: 'Dessert', n: '2 menu', items: [it('Puding Gula Aren', 'Rp15.000', 'Baru', I.puding), it('Es Teler', 'Rp20.000', 'Favorit', I.teler)] }
+];
+const cats = ['Rekomendasi', 'Mie', 'Rice bowl', 'Camilan', 'Minuman', 'Dessert'].map((t, i) => ({ t: t, w: i === 0 ? '800' : '600', col: i === 0 ? '#14121C' : '#5E5B6A', line: i === 0 ? '#8B2FE0' : 'transparent' }));
+return { rek: rek, secs: secs, cats: cats };
+}
+}
+</script>
+</body>
+</html>
